@@ -34,7 +34,7 @@ async function showVersion() {
     const release = await response.json();
     const version = String(release.tag_name || "").replace(/^v/i, "");
     if (!version) return;
-    const date = new Date(release.published_at).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+    const date = new Date(release.published_at).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*р\.$/, "");
     const asset = (release.assets || []).find((a) => a.name === FILE_NAME);
     const size = asset ? ` · ${Math.round(asset.size / 1048576)} МБ` : "";
     for (const label of $$(".version")) {
