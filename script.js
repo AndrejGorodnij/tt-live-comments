@@ -7,7 +7,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 // На GitHub Pages посилання визначається саме: останній реліз цього ж репозиторію.
 // Якщо інсталятор лежить деінде (або сайт на власному домені), впиши пряме посилання в CUSTOM_URL.
-const CUSTOM_URL = "";
+const CUSTOM_URL = "https://github.com/AndrejGorodnij/tt-live-comments/releases/latest/download/TT-Live-Comments-setup.exe";
 const FILE_NAME = "TT-Live-Comments-setup.exe";
 
 function releaseUrl() {
