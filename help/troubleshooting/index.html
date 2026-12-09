@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Не працює озвучка коментарів TikTok LIVE: проблеми та рішення</title>
+  <meta name="description" content="Що робити, якщо TT Live Comments не озвучує коментарі: немає звуку, глядачі не чують озвучку, коментарі не надходять, рушій не відповідає, неправильна вимова.">
+  <link rel="canonical" href="https://ttlivecomments.app/help/troubleshooting/">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TT Live Comments">
+  <meta property="og:title" content="Не працює озвучка коментарів TikTok LIVE: проблеми та рішення">
+  <meta property="og:description" content="Що робити, якщо TT Live Comments не озвучує коментарі: немає звуку, глядачі не чують озвучку, коментарі не надходять, рушій не відповідає, неправильна вимова.">
+  <meta property="og:url" content="https://ttlivecomments.app/help/troubleshooting/">
+  <meta property="og:image" content="https://ttlivecomments.app/assets/main.webp">
+  <link rel="stylesheet" href="../../style.css?v=29efcb155e">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Проблеми та рішення", "description": "Що робити, якщо TT Live Comments не озвучує коментарі: немає звуку, глядачі не чують озвучку, коментарі не надходять, рушій не відповідає, неправильна вимова.", "inLanguage": "uk", "dateModified": "2026-12-09", "mainEntityOfPage": "https://ttlivecomments.app/help/troubleshooting/", "image": "https://ttlivecomments.app/assets/main.webp", "about": {"@type": "SoftwareApplication", "name": "TT Live Comments", "operatingSystem": "Windows 10, Windows 11"}, "publisher": {"@type": "Organization", "name": "TT Live Comments", "url": "https://ttlivecomments.app/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Головна", "item": "https://ttlivecomments.app/"}, {"@type": "ListItem", "position": 2, "name": "Довідка", "item": "https://ttlivecomments.app/help/"}, {"@type": "ListItem", "position": 3, "name": "Проблеми та рішення", "item": "https://ttlivecomments.app/help/troubleshooting/"}]}</script>
+</head>
+<body class="sub">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TT Live Comments</a>
+      <nav aria-label="Розділи сайту">
+        <a href="../../#features">Можливості</a>
+        <a href="../../#tour">Програма</a>
+        <a href="../../help/">Довідка</a>
+        <a href="../../#faq">Питання</a>
+      </nav>
+      <a class="btn small download" href="../../#download">Завантажити</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="../../">Головна</a><span>/</span><a href="../../help/">Довідка</a><span>/</span><span aria-current="page">Проблеми та рішення</span></nav>
+
+    <header class="article-head">
+      <span class="kicker">Вимоги та проблеми</span>
+      <h1>Проблеми та рішення</h1>
+      <p class="lead">Найчастіші проблеми та що з ними робити. Якщо твоєї тут немає, надішли відгук із програми, і я допоможу.</p>
+      <p class="fine">Оновлено 9 грудня 2026 · читати 5 хв</p>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="Зміст статті">
+        <b>Зміст</b>
+        <ol><li><a href="#індикатор-рушій-не-відповідає">Індикатор «Рушій не відповідає»</a></li><li><a href="#немає-звуку-взагалі">Немає звуку взагалі</a></li><li><a href="#я-чую-озвучку-а-глядачі-ні">Я чую озвучку, а глядачі ні</a></li><li><a href="#коментарі-не-надходять">Коментарі не надходять</a></li><li><a href="#частина-коментарів-не-звучить">Частина коментарів не звучить</a></li><li><a href="#неправильний-наголос-чи-вимова">Неправильний наголос чи вимова</a></li><li><a href="#програма-не-відкривається-вдруге">Програма не відкривається вдруге</a></li><li><a href="#налаштування-скинулися">Налаштування скинулися</a></li><li><a href="#як-повідомити-про-проблему">Як повідомити про проблему</a></li></ol>
+      </aside>
+      <article class="prose">
+<h2 id="індикатор-рушій-не-відповідає">Індикатор «Рушій не відповідає»</h2>
+<p>Рушій — це частина програми, яка синтезує голос. Якщо він аварійно завершився, вікно саме перезапустить його до трьох разів поспіль. Якщо індикатор не зникає:</p>
+<ul>
+  <li>Закрий програму й відкрий знову.</li>
+  <li>Перевір, чи вистачає вільної пам'яті: потрібно близько 1,2 ГБ.</li>
+  <li>Відкрий папку <code>%APPDATA%\ua.ttlivecomments.app</code> і подивись файл <code>engine.log</code>. Попередній запуск зберігається в <code>engine.prev.log</code>.</li>
+</ul>
+
+<h2 id="немає-звуку-взагалі">Немає звуку взагалі</h2>
+<ul>
+  <li>Перевір повзунок «Гучність» на вкладці «Звук».</li>
+  <li>Перевір «Аудіовихід»: можливо, вибрано пристрій, який ти не слухаєш.</li>
+  <li>Якщо вибраний пристрій від'єднали, програма сама перемкнеться на системний і покаже повідомлення.</li>
+  <li>Можливо, озвучку поставлено на паузу: у картці «Зараз звучить» має бути кнопка «Зупинити озвучку», а не запуску.</li>
+</ul>
+
+<h2 id="я-чую-озвучку-а-глядачі-ні">Я чую озвучку, а глядачі ні</h2>
+<p>Програма для трансляції не захоплює звук комп'ютера або захоплює інший пристрій. Покрокове рішення є в статті <a href="../../help/obs/">звук у TikTok LIVE Studio та OBS</a>.</p>
+
+<h2 id="коментарі-не-надходять">Коментарі не надходять</h2>
+<ul>
+  <li><b>TikFinity:</b> переконайся, що десктопна програма TikFinity запущена на цьому ж ПК і підключена до ефіру. Див. <a href="../../help/tikfinity/">підключення TikFinity</a>.</li>
+  <li><b>Прямий режим:</b> ефір має вже йти, а нік має бути правильним. Якщо не допомагає, тимчасово перейди на TikFinity. Див. <a href="../../help/direct/">прямий режим</a>.</li>
+  <li>Перевір, що на вкладці «Ефір» увімкнено перемикач «Коментарі».</li>
+</ul>
+
+<h2 id="частина-коментарів-не-звучить">Частина коментарів не звучить</h2>
+<p>Найчастіше це робота фільтрів. Стрічка трансляції показує причину біля кожного пропущеного коментаря. Якщо бачиш «черга повна», збільш довжину черги або швидкість мовлення. Усі налаштування описані в статті <a href="../../help/filters/">фільтри та антиспам</a>.</p>
+
+<h2 id="неправильний-наголос-чи-вимова">Неправильний наголос чи вимова</h2>
+<p>Наголоси розставляються автоматично. Рідкісні слова, сленг, суржик і слова латиницею можуть звучати неточно. Якщо якесь слово постійно звучить дивно, напиши про це у відгуку.</p>
+
+<h2 id="програма-не-відкривається-вдруге">Програма не відкривається вдруге</h2>
+<p>TT Live Comments працює в одному екземплярі. Повторний запуск просто показує вже відкрите вікно, можливо згорнуте в панель задач.</p>
+
+<h2 id="налаштування-скинулися">Налаштування скинулися</h2>
+<p>Якщо файл налаштувань пошкоджено, програма збереже його копію як <code>config.broken-…json</code> у папці налаштувань і запуститься зі стандартними значеннями. Пошкоджені значення окремих полів так само замінюються стандартними.</p>
+
+<h2 id="як-повідомити-про-проблему">Як повідомити про проблему</h2>
+<p>Натисни кнопку <b>«Відгук»</b> у шапці вікна програми, опиши проблему й залиш галочку «Додати технічні дані»: версія, система і стан підключення допоможуть швидше розібратися. Тексти коментарів і ніки глядачів туди не потрапляють.</p>
+      </article>
+    </div>
+
+    <section class="more">
+      <h2>Читай також</h2>
+      <div class="help-grid"><a class="help-card" href="../../help/obs/"><b aria-hidden="true">🎚️</b><h3>Звук у LIVE Studio та OBS</h3><p>Як зробити, щоб глядачі чули озвучку коментарів.</p></a><a class="help-card" href="../../help/filters/"><b aria-hidden="true">🧹</b><h3>Фільтри та антиспам</h3><p>Як не дати тролям і спаму захопити ефір.</p></a><a class="help-card" href="../../help/requirements/"><b aria-hidden="true">💻</b><h3>Системні вимоги</h3><p>Що потрібно комп&#x27;ютеру і наскільки програма навантажує ПК.</p></a></div>
+    </section>
+
+    <section class="final help-cta">
+      <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h2>Спробуй на своєму ефірі</h2>
+      <p>Безкоштовно для Windows 10/11, 64-біт</p>
+      <a class="btn download" href="../../#download">Завантажити TT Live Comments</a>
+      <p class="version" hidden></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>TT Live Comments — незалежний проєкт. Він не є продуктом TikTok чи ByteDance, не пов'язаний з ними та не схвалений ними. TikTok і TikFinity — назви їхніх власників.</p>
+    <p><a href="../../">Головна</a> · <a href="../../help/">Довідка</a> · <a href="../../licenses.txt">Тексти ліцензій</a></p>
+  </footer>
+
+  <script src="../../script.js?v=15d8648b04"></script>
+</body>
+</html>

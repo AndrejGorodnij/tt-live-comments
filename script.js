@@ -19,7 +19,8 @@ function releaseUrl() {
 
 const DOWNLOAD_URL = CUSTOM_URL || releaseUrl();
 for (const link of $$("a.download")) if (DOWNLOAD_URL) link.href = DOWNLOAD_URL;
-$("#soon").hidden = !!DOWNLOAD_URL;
+// Скрипт спільний для головної й сторінок довідки, тож блоки головної можуть бути відсутні.
+if ($("#soon")) $("#soon").hidden = !!DOWNLOAD_URL;
 
 /* ---------- версія біля кнопок завантаження ---------- */
 
@@ -101,6 +102,7 @@ function startDemo() {
 }
 
 const wave = $("#demo-wave");
+if (wave) {
 for (let i = 0; i < 48; i++) {
   const bar = document.createElement("i");
   const envelope = Math.sin((Math.PI * (i + 1)) / 49);
@@ -110,6 +112,7 @@ for (let i = 0; i < 48; i++) {
   wave.append(bar);
 }
 startDemo();
+}
 
 /* ---------- тур по програмі ---------- */
 
@@ -146,7 +149,7 @@ addEventListener("load", () => tabs.slice(1).forEach((t) => (new Image().src = `
 // Ключ Web3Forms публічний за задумом сервісу: ним можна лише надіслати лист власнику.
 const FEEDBACK_KEY = "5569742c-34c4-490f-9f0b-4f4423c28f8e";
 
-$("#feedback-form").addEventListener("submit", async (e) => {
+$("#feedback-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.currentTarget;
   const status = $("#feedback-status");
