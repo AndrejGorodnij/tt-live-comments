@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TT Live Comments — безкоштовна озвучка коментарів TikTok LIVE українською</title>
+  <meta name="description" content="Безкоштовна програма для Windows: читає вголос коментарі, подарунки та підписки з твого TikTok LIVE. 27 українських голосів і твій власний. Озвучка працює на твоєму комп'ютері.">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:title" content="TT Live Comments — чат твого стріму звучить українською">
+  <meta property="og:description" content="Безкоштовна озвучка коментарів TikTok LIVE для Windows. 27 голосів, клонування власного, захист від спаму.">
+  <meta property="og:image" content="assets/main.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TT Live Comments</a>
+      <nav aria-label="Розділи сторінки">
+        <a href="#how">Як це працює</a>
+        <a href="#features">Можливості</a>
+        <a href="#tour">Програма</a>
+        <a href="#faq">Питання</a>
+      </nav>
+      <a class="btn small download" href="#download">Завантажити</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Перший екран -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="badge"><i></i>Безкоштовно · Windows · TikTok LIVE</span>
+        <h1>Чат твого стріму <em>звучить українською</em></h1>
+        <p class="lead">TT Live Comments читає вголос коментарі, подарунки та підписки з твого ефіру. Ти граєш чи говориш, а глядачі чують, що їх помітили.</p>
+        <div class="cta">
+          <a class="btn download" href="#download">Завантажити безкоштовно</a>
+          <a class="btn ghost" href="#how">Як це працює</a>
+        </div>
+        <ul class="facts">
+          <li><b>27</b> українських голосів</li>
+          <li><b>0 ₴</b> без реєстрації й підписок</li>
+          <li><b>CPU</b> відеокарта лишається грі</li>
+        </ul>
+      </div>
+
+      <!-- Живе демо: коментарі приходять і по черзі «звучать» -->
+      <div class="demo" aria-label="Приклад роботи: коментарі з чату по черзі озвучуються" role="img">
+        <div class="demo-now">
+          <span class="demo-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <div>
+            <small id="demo-who">Зараз звучить</small>
+            <p id="demo-text">Привіт! Дуже гарний стрім сьогодні</p>
+          </div>
+        </div>
+        <div class="demo-wave" id="demo-wave" aria-hidden="true"></div>
+        <ol class="demo-feed" id="demo-feed" aria-hidden="true"></ol>
+      </div>
+    </section>
+
+    <!-- Як це працює -->
+    <section class="wrap" id="how">
+      <span class="kicker">Як це працює</span>
+      <h2>Від коментаря до голосу за мить</h2>
+      <ol class="flow">
+        <li>
+          <span class="flow-icon" aria-hidden="true">💬</span>
+          <h3>Глядач пише в чат</h3>
+          <p>Програма бере коментарі через TikFinity або напряму з TikTok за твоїм ніком. Пароль не потрібен.</p>
+        </li>
+        <li>
+          <span class="flow-icon" aria-hidden="true">🧹</span>
+          <h3>Фільтри прибирають зайве</h3>
+          <p>Спам, команди, посилання, заборонені слова й настирливі глядачі в ефір не потрапляють.</p>
+        </li>
+        <li>
+          <span class="flow-icon" aria-hidden="true">🔊</span>
+          <h3>Голос звучить у стрімі</h3>
+          <p>Озвучка створюється на твоєму комп'ютері й іде в динаміки, а звідти в TikTok LIVE Studio чи OBS.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Можливості -->
+    <section class="wrap" id="features">
+      <span class="kicker">Можливості</span>
+      <h2>Усе, що треба під час ефіру</h2>
+      <div class="bento">
+        <article class="tile wide voices">
+          <div>
+            <h3>27 українських голосів і твій власний</h3>
+            <p>Обери голос до свого стріму або вмикай випадковий на кожен коментар. Запиши себе на 15–30 секунд, і чат заговорить голосом, схожим на твій.</p>
+          </div>
+          <ul class="voice-chips" aria-label="Приклади голосів">
+            <li style="--h:42">Голос 3</li><li style="--h:160">Голос 16</li><li style="--h:200">Голос 24</li>
+            <li style="--h:250">Голос 34</li><li style="--h:300">Голос 42</li><li class="own" style="--h:12">Мій голос</li>
+          </ul>
+        </article>
+        <article class="tile">
+          <b aria-hidden="true">🎁</b>
+          <h3>Подяки за подарунки</h3>
+          <p>Подарунки та підписки озвучуються за твоїми шаблонами. Серія комбо читається один раз.</p>
+        </article>
+        <article class="tile">
+          <b aria-hidden="true">🛡️</b>
+          <h3>Захист від тролів</h3>
+          <p>Пауза для кожного глядача, заборонені слова в тексті й ніках, список ігнорування одним кліком.</p>
+        </article>
+        <article class="tile">
+          <b aria-hidden="true">🎛️</b>
+          <h3>Повний контроль</h3>
+          <p>Пауза, пропуск, очищення черги, швидкість, гучність і вибір аудіовиходу.</p>
+        </article>
+        <article class="tile">
+          <b aria-hidden="true">⚡</b>
+          <h3>Легка для ПК</h3>
+          <p>Працює на процесорі, відеокарта лишається грі. Коротка фраза готується за частки секунди.</p>
+        </article>
+        <article class="tile">
+          <b aria-hidden="true">🔒</b>
+          <h3>Озвучка без хмари</h3>
+          <p>Голос синтезується на твоєму комп'ютері. Тексти коментарів нікуди не надсилаються.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Тур по програмі -->
+    <section class="wrap" id="tour">
+      <span class="kicker">Програма</span>
+      <h2>Зрозуміла з першого запуску</h2>
+      <div class="tour">
+        <div class="tour-tabs" role="tablist" aria-label="Розділи програми">
+          <button role="tab" aria-selected="true" aria-controls="tour-panel" data-shot="main" data-text="Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.">Головне вікно</button>
+          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="source" data-text="Обери, звідки брати коментарі: TikFinity або напряму з TikTok за ніком. Увімкни озвучку подарунків і підписок.">Ефір</button>
+          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="filters" data-text="Антиспам, довжина тексту, черга, ігнор-список і заборонені слова. Усе застосовується одразу, без перезапуску.">Фільтри</button>
+          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="sound" data-text="Швидкість, гучність, пауза між коментарями й аудіовихід. Якщо навушники від'єднались, звук сам піде в системний.">Звук</button>
+          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="clone" data-text="Завантаж запис свого голосу, дай йому назву, і він з'явиться в списку голосів.">Свій голос</button>
+        </div>
+        <figure class="window" id="tour-panel" role="tabpanel">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img id="tour-img" src="assets/main.webp" width="2360" height="1520" alt="Знімок програми TT Live Comments">
+          <figcaption id="tour-text">Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Старт -->
+    <section class="wrap" id="start">
+      <span class="kicker">Старт</span>
+      <h2>Три кроки до першого озвученого коментаря</h2>
+      <ol class="steps">
+        <li><h3>Встанови</h3><p>Запусти інсталятор. Python чи інші програми ставити не треба: усе вже всередині.</p></li>
+        <li><h3>Підключи ефір</h3><p>Запусти TikFinity або впиши свій нік TikTok на вкладці «Ефір».</p></li>
+        <li><h3>Перевір звук</h3><p>Напиши тестову фразу. У TikTok LIVE Studio чи OBS увімкни захоплення звуку комп'ютера.</p></li>
+      </ol>
+    </section>
+
+    <!-- Питання -->
+    <section class="wrap" id="faq">
+      <span class="kicker">Питання</span>
+      <h2>Часті питання</h2>
+      <div class="faq">
+        <details><summary>Це справді безкоштовно?</summary><p>Так. Реєстрації, підписки чи лімітів на кількість коментарів у програмі немає. TikFinity та сервіс підпису для прямого режиму мають власні умови.</p></details>
+        <details><summary>Windows попереджає, що видавець невідомий</summary><p>Інсталятор не має платного цифрового підпису. У вікні SmartScreen натисни «Докладніше», а потім «Усе одно запустити». Завантажуй програму лише з цієї сторінки.</p></details>
+        <details><summary>Мені потрібен TikFinity?</summary><p>Ні. Можна читати чат напряму з TikTok: впиши свій нік на вкладці «Ефір». Прямий режим неофіційний і надається «як є», тож якщо TikTok щось змінить, він може тимчасово не працювати. Тоді перемкнись на TikFinity.</p></details>
+        <details><summary>Чи потрібен інтернет?</summary><p>Для стріму так, щоб отримувати коментарі. Сама озвучка відбувається на твоєму комп'ютері, тексти коментарів у хмару не надсилаються.</p></details>
+        <details><summary>Які вимоги до комп'ютера?</summary><p>64-бітна Windows 10 або 11, близько 1,5 ГБ на диску та приблизно 1,2 ГБ вільної пам'яті під час роботи. Відеокарта не потрібна.</p></details>
+        <details><summary>Як клонувати свій голос?</summary><p>Натисни «Клонувати голос» і вибери запис на 15–30 секунд без музики. Першого разу програма довантажить потрібні компоненти, кілька сотень мегабайтів. Клонуй лише свій голос або голос людини, яка на це згодна.</p></details>
+        <details><summary>Що бачить сторонній сервіс у прямому режимі?</summary><p>З'єднання допомагає підписувати сервіс Euler Stream: він дізнається, який ефір ти слухаєш, і бачить твою IP-адресу. Пароль і cookies не передаються. У публічній мережі краще користуйся TikFinity.</p></details>
+        <details><summary>Чи є гарантії?</summary><p>Програма надається «як є», без гарантій працездатності. Автори не відповідають за наслідки її використання, зокрема за дії TikTok щодо акаунтів.</p></details>
+        <details><summary>Як видалити програму?</summary><p>Параметри Windows → Програми → TT Live Comments → Видалити.</p></details>
+      </div>
+    </section>
+
+    <!-- Відгук -->
+    <section class="wrap" id="feedback">
+      <div class="feedback">
+        <div>
+          <span class="kicker">Відгук</span>
+          <h2>Розкажи, як воно тобі</h2>
+          <p>Програма нова, і кожен відгук впливає на те, що з'явиться далі. Напиши, що працює, що ні і чого бракує. Я читаю все особисто.</p>
+          <p class="fine">Із програми відгук можна надіслати кнопкою «Відгук» у шапці вікна.</p>
+        </div>
+        <form id="feedback-form" novalidate>
+          <label><span>Твій відгук</span><textarea name="message" rows="5" maxlength="2000" required placeholder="Що сподобалось, що не так, чого бракує"></textarea></label>
+          <label><span>Як з тобою зв'язатися <small>необов'язково</small></span><input name="contact" maxlength="100" placeholder="Пошта, Telegram чи TikTok"></label>
+          <button class="btn" type="submit" id="feedback-send">Надіслати відгук</button>
+          <p class="fine" id="feedback-status" role="status"></p>
+          <p class="fine">Відгук передається через сервіс Web3Forms разом з IP-адресою відправника.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Завантаження -->
+    <section class="wrap" id="download">
+      <div class="final">
+        <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h2>Дай чату голос</h2>
+        <p>Безкоштовно для Windows 10/11, 64-біт · інсталятор ≈ 600 МБ</p>
+        <a class="btn download" href="#download">Завантажити TT Live Comments</a>
+        <p class="fine" id="soon" hidden>Посилання на інсталятор ще не додано.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>TT Live Comments — незалежний проєкт. Він не є продуктом TikTok чи ByteDance, не пов'язаний з ними та не схвалений ними. TikTok і TikFinity — назви їхніх власників.</p>
+    <p>Створено на основі відкритих проєктів:
+      <a href="https://huggingface.co/patriotyk/HolosTTS" rel="noopener">HolosTTS</a>,
+      <a href="https://github.com/isaackogan/TikTokLive" rel="noopener">TikTokLive</a>,
+      <a href="https://github.com/lang-uk/ukrainian-word-stress" rel="noopener">ukrainian-word-stress</a>,
+      <a href="https://github.com/stanfordnlp/stanza" rel="noopener">Stanza</a>,
+      <a href="https://tauri.app" rel="noopener">Tauri</a>.
+      <a href="licenses.txt">Тексти ліцензій</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

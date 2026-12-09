@@ -1,0 +1,163 @@
+"use strict";
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+/* ---------- посилання на інсталятор ---------- */
+
+// На GitHub Pages посилання визначається саме: останній реліз цього ж репозиторію.
+// Якщо інсталятор лежить деінде (або сайт на власному домені), впиши пряме посилання в CUSTOM_URL.
+const CUSTOM_URL = "";
+const FILE_NAME = "TT-Live-Comments-setup.exe";
+
+function releaseUrl() {
+  const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (!host) return "";
+  const repo = location.pathname.split("/")[1] || location.hostname;
+  return `https://github.com/${host[1]}/${repo}/releases/latest/download/${FILE_NAME}`;
+}
+
+const DOWNLOAD_URL = CUSTOM_URL || releaseUrl();
+for (const link of $$("a.download")) if (DOWNLOAD_URL) link.href = DOWNLOAD_URL;
+$("#soon").hidden = !!DOWNLOAD_URL;
+
+/* ---------- живе демо на першому екрані ---------- */
+
+// Вигадані коментарі: так виглядає стрічка під час ефіру.
+const DEMO = [
+  { nick: "Олена", text: "Привіт! Дуже гарний стрім сьогодні", h: 330 },
+  { nick: "Тарас", text: "Яка гра наступна?", h: 200 },
+  { nick: "Андрій", text: "!bonus", h: 40, skip: "команда" },
+  { nick: "Софія", text: "Передай вітання зі Львова", h: 280 },
+  { nick: "Максим", text: "подарунок Rose", spoken: "Максим, дякую за трояндочку!", h: 15 },
+  { nick: "Ірина", text: "Дивлюсь уже годину і не можу відірватись", h: 160 },
+  { nick: "Богдан", text: "нова підписка", spoken: "Богдан, дякую за підписку!", h: 100 },
+  { nick: "Наталка", text: "Коли наступна трансляція?", h: 250 },
+];
+
+function demoRow(c) {
+  const li = document.createElement("li");
+  const ava = Object.assign(document.createElement("span"), { className: "ava", textContent: c.nick[0] });
+  ava.style.setProperty("--h", c.h);
+  const body = document.createElement("div");
+  body.append(Object.assign(document.createElement("div"), { className: "who", textContent: c.nick }),
+              Object.assign(document.createElement("div"), { className: "what", textContent: c.text }));
+  const tag = Object.assign(document.createElement("span"), { className: "tag" });
+  li.append(ava, body, tag);
+  return { li, tag };
+}
+
+function startDemo() {
+  const feed = $("#demo-feed");
+  let i = 0;
+  let previous = null;
+  const step = () => {
+    const c = DEMO[i % DEMO.length];
+    const row = demoRow(c);
+    if (previous) Object.assign(previous.tag, { className: "tag", textContent: "озвучено" });
+    if (c.skip) {
+      Object.assign(row.tag, { className: "tag skip", textContent: c.skip });
+      previous = null;
+    } else {
+      Object.assign(row.tag, { className: "tag live", textContent: "звучить" });
+      $("#demo-who").textContent = `${c.nick} · зараз звучить`;
+      $("#demo-text").textContent = c.spoken || c.text;
+      previous = row;
+    }
+    feed.append(row.li);
+    while (feed.children.length > 6) feed.firstElementChild.remove();
+    i++;
+  };
+  for (let k = 0; k < 4; k++) step();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(step, 2600);
+}
+
+const wave = $("#demo-wave");
+for (let i = 0; i < 48; i++) {
+  const bar = document.createElement("i");
+  const envelope = Math.sin((Math.PI * (i + 1)) / 49);
+  bar.style.setProperty("--peak", Math.round(6 + envelope * (14 + ((i * 17) % 23))) + "px");
+  bar.style.setProperty("--d", 0.35 + ((i * 7) % 11) / 24 + "s");
+  bar.style.setProperty("--delay", -((i * 13) % 17) / 15 + "s");
+  wave.append(bar);
+}
+startDemo();
+
+/* ---------- тур по програмі ---------- */
+
+const tabs = $$(".tour-tabs button");
+for (const tab of tabs) {
+  tab.addEventListener("click", () => {
+    for (const t of tabs) t.setAttribute("aria-selected", t === tab);
+    const img = $("#tour-img");
+    img.classList.add("fading");
+    const next = new Image();
+    next.src = `assets/${tab.dataset.shot}.webp`;
+    next.decode().catch(() => {}).finally(() => {
+      img.src = next.src;
+      img.alt = `Знімок програми: ${tab.textContent}`;
+      $("#tour-text").textContent = tab.dataset.text;
+      img.classList.remove("fading");
+    });
+  });
+  // Стрілки ←/→ (і ↑/↓ на ПК) перемикають вкладки, як у звичайному списку вкладок.
+  tab.addEventListener("keydown", (e) => {
+    const shift = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!shift) return;
+    e.preventDefault();
+    const target = tabs[(tabs.indexOf(tab) + shift + tabs.length) % tabs.length];
+    target.focus();
+    target.click();
+  });
+}
+// Решту знімків підвантажуємо заздалегідь, щоб перемикання було миттєвим.
+addEventListener("load", () => tabs.slice(1).forEach((t) => (new Image().src = `assets/${t.dataset.shot}.webp`)));
+
+/* ---------- відгук ---------- */
+
+// Ключ Web3Forms публічний за задумом сервісу: ним можна лише надіслати лист власнику.
+const FEEDBACK_KEY = "5569742c-34c4-490f-9f0b-4f4423c28f8e";
+
+$("#feedback-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const status = $("#feedback-status");
+  const message = form.message.value.trim();
+  const contact = form.contact.value.trim();
+  if (!message) {
+    status.className = "fine bad";
+    status.textContent = "Напиши хоч кілька слів.";
+    form.message.focus();
+    return;
+  }
+  const payload = {
+    access_key: FEEDBACK_KEY,
+    subject: "Відгук про TT Live Comments (із сайту)",
+    from_name: "TT Live Comments: сайт",
+    message: contact ? `${message}\n\nКонтакт: ${contact}` : message,
+  };
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto = contact;
+  const button = $("#feedback-send");
+  button.disabled = true;
+  status.className = "fine";
+  status.textContent = "Надсилаю…";
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.body?.message || result.message || `HTTP ${response.status}`);
+    form.reset();
+    status.className = "fine ok";
+    status.textContent = "Дякую! Відгук надіслано.";
+  } catch (error) {
+    status.className = "fine bad";
+    status.textContent = error instanceof TypeError
+      ? "Не вдалося надіслати: перевір з'єднання з інтернетом."
+      : `Не вдалося надіслати (${error.message}). Спробуй ще раз пізніше.`;
+  } finally {
+    button.disabled = false;
+  }
+});
