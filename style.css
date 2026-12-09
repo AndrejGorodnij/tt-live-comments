@@ -60,6 +60,10 @@ p { text-wrap: pretty; }
 .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 .lead { max-width: 560px; margin-top: 22px; color: var(--muted); font-size: clamp(16px, 1.9vw, 19px); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.version { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+.version::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.version a { color: var(--text); text-decoration-color: rgba(255, 255, 255, .3); text-underline-offset: 3px; }
+.final .version { justify-content: center; margin-top: 18px; }
 .facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 36px; list-style: none; color: var(--muted); font-size: 14px; }
 .facts b { display: block; color: var(--text); font-size: 22px; line-height: 1.2; }
 

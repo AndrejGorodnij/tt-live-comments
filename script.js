@@ -21,6 +21,34 @@ const DOWNLOAD_URL = CUSTOM_URL || releaseUrl();
 for (const link of $$("a.download")) if (DOWNLOAD_URL) link.href = DOWNLOAD_URL;
 $("#soon").hidden = !!DOWNLOAD_URL;
 
+/* ---------- версія біля кнопок завантаження ---------- */
+
+// Береться з останнього релізу на GitHub при кожному відкритті сторінки, тож після нового релізу
+// підпис оновлюється сам. Якщо GitHub недоступний, підпис просто не показується.
+const REPO = "AndrejGorodnij/tt-live-comments";
+
+async function showVersion() {
+  try {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) return;
+    const release = await response.json();
+    const version = String(release.tag_name || "").replace(/^v/i, "");
+    if (!version) return;
+    const date = new Date(release.published_at).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+    const asset = (release.assets || []).find((a) => a.name === FILE_NAME);
+    const size = asset ? ` · ${Math.round(asset.size / 1048576)} МБ` : "";
+    for (const label of $$(".version")) {
+      label.textContent = "";
+      const link = Object.assign(document.createElement("a"), { href: release.html_url, textContent: `Версія ${version}`, rel: "noopener" });
+      label.append(link, ` · ${date}${size}`);
+      label.hidden = false;
+    }
+  } catch {
+    /* без мережі підпис не потрібен */
+  }
+}
+showVersion();
+
 /* ---------- живе демо на першому екрані ---------- */
 
 // Вигадані коментарі: так виглядає стрічка під час ефіру.
