@@ -30,7 +30,10 @@ const REPO = "AndrejGorodnij/tt-live-comments";
 
 async function showVersion() {
   try {
-    const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
+    const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" },
+      priority: "low",
+    });
     if (!response.ok) return;
     const release = await response.json();
     const version = String(release.tag_name || "").replace(/^v/i, "");
@@ -48,9 +51,10 @@ async function showVersion() {
     /* без мережі підпис не потрібен */
   }
 }
-// Підпис версії не потрібен для першого показу, тож запит іде вже після завантаження сторінки.
-if (document.readyState === "complete") showVersion();
-else addEventListener("load", showVersion, { once: true });
+// Підпис уже вписано в сторінку під час публікації (publish_site.ps1). Тут лише фонова перевірка,
+// чи не вийшов новіший реліз: з низьким пріоритетом і коли браузер вільний, щоб не гальмувати показ.
+const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+addEventListener("load", () => later(showVersion), { once: true });
 
 /* ---------- живе демо на першому екрані ---------- */
 
