@@ -213,6 +213,27 @@ footer p + p { margin-top: 10px; }
 .help-card p { color: var(--muted); font-size: 15px; }
 .help-card h3::after { content: " →"; color: var(--pink); }
 .help-cta { margin-top: 96px; }
+.post-card > .fine { display: block; margin-bottom: 8px; }
+.posts { grid-template-columns: repeat(2, 1fr); }
+.blog-list { margin-top: 40px; }
+.prose p.fine { font-size: 14px; color: var(--muted); }
+
+/* блог: можливості кожного сервісу й таблиця порівняння */
+.prose .proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prose .proscons > div { padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.prose .proscons b { display: block; margin-bottom: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.prose .proscons .pros b { color: var(--cyan); }
+.prose .proscons .cons b { color: var(--muted); }
+.prose .proscons ul { list-style: none; padding: 0; gap: 8px; font-size: 15px; line-height: 1.55; }
+.prose .proscons li { position: relative; padding-left: 22px; }
+.prose .proscons .pros li::before { content: "✓"; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+.prose .proscons .cons li::before { content: "–"; position: absolute; left: 2px; color: var(--muted); font-weight: 700; }
+.prose .proscons.ours > div { border-color: rgba(254, 44, 85, .45); background: rgba(254, 44, 85, .07); }
+.prose .comp-shot img { background: #fff; }
+.prose table.compare th.ours, .prose table.compare td.ours { background: rgba(254, 44, 85, .12); color: var(--text); box-shadow: inset 1px 0 rgba(254, 44, 85, .45), inset -1px 0 rgba(254, 44, 85, .45); }
+.prose table.compare th.ours { color: #fff; font-weight: 700; box-shadow: inset 1px 0 rgba(254, 44, 85, .45), inset -1px 0 rgba(254, 44, 85, .45), inset 0 2px var(--pink); }
+.prose table.compare tr:last-child td.ours { box-shadow: inset 1px 0 rgba(254, 44, 85, .45), inset -1px 0 rgba(254, 44, 85, .45), inset 0 -2px var(--pink); }
+.prose table.compare td.ours { font-weight: 600; }
 
 /* посилання «Детальніше» у FAQ та інших блоках головної */
 .more-link { display: inline-block; margin-top: 10px; color: var(--text); font-weight: 600; text-decoration: none; }
@@ -234,7 +255,7 @@ footer p + p { margin-top: 10px; }
   .help-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .help-grid { grid-template-columns: 1fr; }
+  .help-grid, .posts, .prose .proscons { grid-template-columns: 1fr; }
   .prose { font-size: 16px; }
   .prose table { display: block; overflow-x: auto; }
 }
