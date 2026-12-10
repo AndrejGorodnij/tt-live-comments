@@ -48,7 +48,9 @@ async function showVersion() {
     /* без мережі підпис не потрібен */
   }
 }
-showVersion();
+// Підпис версії не потрібен для першого показу, тож запит іде вже після завантаження сторінки.
+if (document.readyState === "complete") showVersion();
+else addEventListener("load", showVersion, { once: true });
 
 /* ---------- живе демо на першому екрані ---------- */
 
@@ -116,6 +118,15 @@ startDemo();
 
 /* ---------- тур по програмі ---------- */
 
+// Картинка вкладки з тим самим srcset і sizes, що й у розмітці: браузер сам вибере 900 чи 1760 px.
+function shotImage(tab) {
+  const image = new Image();
+  image.sizes = $("#tour-img").sizes;
+  image.srcset = tab.dataset.srcset;
+  image.src = tab.dataset.srcset.split(" ")[0];
+  return image;
+}
+
 const tabs = $$(".tour-tabs button");
 for (const tab of tabs) {
   tab.addEventListener("click", () => {
@@ -126,9 +137,10 @@ for (const tab of tabs) {
     $("#tour-panel").setAttribute("aria-labelledby", tab.id);
     const img = $("#tour-img");
     img.classList.add("fading");
-    const next = new Image();
-    next.src = `assets/${tab.dataset.shot}.webp`;
+    const next = shotImage(tab);
     next.decode().catch(() => {}).finally(() => {
+      img.sizes = next.sizes;
+      img.srcset = next.srcset;
       img.src = next.src;
       img.alt = `Знімок програми: ${tab.textContent}`;
       $("#tour-text").textContent = tab.dataset.text;
@@ -145,8 +157,10 @@ for (const tab of tabs) {
     target.click();
   });
 }
-// Решту знімків підвантажуємо заздалегідь, щоб перемикання було миттєвим.
-addEventListener("load", () => tabs.slice(1).forEach((t) => (new Image().src = `assets/${t.dataset.shot}.webp`)));
+// Решту знімків підвантажуємо, лише коли людина тягнеться до вкладок: так перемикання миттєве,
+// а ті, хто вкладки не відкриває, не завантажують зайвих ~100 КБ.
+$(".tour-tabs")?.addEventListener("pointerenter", () => tabs.forEach(shotImage), { once: true });
+$(".tour-tabs")?.addEventListener("focusin", () => tabs.forEach(shotImage), { once: true });
 
 /* ---------- відгук ---------- */
 
