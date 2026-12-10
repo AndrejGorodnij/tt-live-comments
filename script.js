@@ -119,7 +119,11 @@ startDemo();
 const tabs = $$(".tour-tabs button");
 for (const tab of tabs) {
   tab.addEventListener("click", () => {
-    for (const t of tabs) t.setAttribute("aria-selected", t === tab);
+    for (const t of tabs) {
+      t.setAttribute("aria-selected", t === tab);
+      t.tabIndex = t === tab ? 0 : -1;
+    }
+    $("#tour-panel").setAttribute("aria-labelledby", tab.id);
     const img = $("#tour-img");
     img.classList.add("fading");
     const next = new Image();

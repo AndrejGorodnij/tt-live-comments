@@ -142,17 +142,19 @@
       <h2>Зрозуміла з першого запуску</h2>
       <div class="tour">
         <div class="tour-tabs" role="tablist" aria-label="Розділи програми">
-          <button role="tab" aria-selected="true" aria-controls="tour-panel" data-shot="main" data-text="Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.">Головне вікно</button>
-          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="source" data-text="Обери, звідки брати коментарі: TikFinity або напряму з TikTok за ніком. Увімкни озвучку подарунків і підписок.">Ефір</button>
-          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="filters" data-text="Антиспам, довжина тексту, черга, ігнор-список і заборонені слова. Усе застосовується одразу, без перезапуску.">Фільтри</button>
-          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="sound" data-text="Швидкість, гучність, пауза між коментарями й аудіовихід. Якщо навушники від'єднались, звук сам піде в системний.">Звук</button>
-          <button role="tab" aria-selected="false" aria-controls="tour-panel" data-shot="clone" data-text="Завантаж запис свого голосу, дай йому назву, і він з'явиться в списку голосів.">Свій голос</button>
+          <button role="tab" id="tab-main" aria-selected="true" tabindex="0" aria-controls="tour-panel" data-shot="main" data-text="Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.">Головне вікно</button>
+          <button role="tab" id="tab-source" aria-selected="false" tabindex="-1" aria-controls="tour-panel" data-shot="source" data-text="Обери, звідки брати коментарі: TikFinity або напряму з TikTok за ніком. Увімкни озвучку подарунків і підписок.">Ефір</button>
+          <button role="tab" id="tab-filters" aria-selected="false" tabindex="-1" aria-controls="tour-panel" data-shot="filters" data-text="Антиспам, довжина тексту, черга, ігнор-список і заборонені слова. Усе застосовується одразу, без перезапуску.">Фільтри</button>
+          <button role="tab" id="tab-sound" aria-selected="false" tabindex="-1" aria-controls="tour-panel" data-shot="sound" data-text="Швидкість, гучність, пауза між коментарями й аудіовихід. Якщо навушники від'єднались, звук сам піде в системний.">Звук</button>
+          <button role="tab" id="tab-clone" aria-selected="false" tabindex="-1" aria-controls="tour-panel" data-shot="clone" data-text="Завантаж запис свого голосу, дай йому назву, і він з'явиться в списку голосів.">Свій голос</button>
         </div>
-        <figure class="window" id="tour-panel" role="tabpanel">
-          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img id="tour-img" src="assets/main.webp" width="2360" height="1520" alt="Знімок програми TT Live Comments">
-          <figcaption id="tour-text">Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.</figcaption>
-        </figure>
+        <div id="tour-panel" role="tabpanel" aria-labelledby="tab-main" tabindex="0">
+          <figure class="window">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img id="tour-img" src="assets/main.webp" width="2360" height="1520" alt="Знімок програми TT Live Comments: Головне вікно">
+            <figcaption id="tour-text">Стрічка ефіру показує кожен коментар: що звучить зараз, що в черзі й чому щось пропущено.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -243,6 +245,6 @@
       <a href="help/troubleshooting/">проблеми та рішення</a></p>
   </footer>
 
-  <script src="script.js?v=15d8648b04"></script>
+  <script src="script.js?v=1183dee507"></script>
 </body>
 </html>
