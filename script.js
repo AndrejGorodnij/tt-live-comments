@@ -214,3 +214,16 @@ $("#feedback-form")?.addEventListener("submit", async (e) => {
     button.disabled = false;
   }
 });
+
+// Відео YouTube вантажиться лише після кліку: без сторонніх запитів і зайвої ваги на старті.
+document.querySelectorAll(".video-play").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+    frame.title = "TT Live Comments за 1 хвилину";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    link.replaceWith(frame);
+  });
+});
