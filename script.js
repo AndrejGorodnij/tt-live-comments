@@ -28,23 +28,40 @@ if ($("#soon")) $("#soon").hidden = !!DOWNLOAD_URL;
 // підпис оновлюється сам. Якщо GitHub недоступний, підпис просто не показується.
 const REPO = "AndrejGorodnij/tt-live-comments";
 
+// Лічильник завантажень показуємо лише від цього числа: маленьке число відлякує більше, ніж його відсутність.
+const DOWNLOADS_MIN = 100;
+
+function downloadsLabel(n) {
+  const tens = n % 100, ones = n % 10;
+  const word = ones === 1 && tens !== 11 ? "завантаження"
+    : ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? "завантаження" : "завантажень";
+  return `${n.toLocaleString("uk-UA")} ${word}`;
+}
+
 async function showVersion() {
   try {
-    const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+    // Один запит на всі релізи: звідси і остання версія, і сума завантажень інсталятора за всі версії.
+    const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {
       headers: { Accept: "application/vnd.github+json" },
       priority: "low",
     });
     if (!response.ok) return;
-    const release = await response.json();
+    const releases = (await response.json()).filter((r) => !r.draft && !r.prerelease);
+    const release = releases[0];
+    if (!release) return;
     const version = String(release.tag_name || "").replace(/^v/i, "");
     if (!version) return;
     const date = new Date(release.published_at).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }).replace(/\s*р\.$/, "");
     const asset = (release.assets || []).find((a) => a.name === FILE_NAME);
     const size = asset ? ` · ${Math.round(asset.size / 1048576)} МБ` : "";
+    const total = releases.flatMap((r) => r.assets || [])
+      .filter((a) => a.name === FILE_NAME)
+      .reduce((sum, a) => sum + (a.download_count || 0), 0);
+    const downloads = total >= DOWNLOADS_MIN ? ` · ${downloadsLabel(total)}` : "";
     for (const label of $$(".version")) {
       label.textContent = "";
       const link = Object.assign(document.createElement("a"), { href: release.html_url, textContent: `Версія ${version}`, rel: "noopener" });
-      label.append(link, ` · ${date}${size}`);
+      label.append(link, ` · ${date}${size}${downloads}`);
       label.hidden = false;
     }
   } catch {
