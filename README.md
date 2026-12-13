@@ -23,7 +23,7 @@
 Get-FileHash .\TT-Live-Comments-setup.exe -Algorithm SHA256
 ```
 
-Для версії 1.0.0 сума така: `63dcfd55d51c9fb4f9bec05a6a4c8a3f06d1bc7b41e59ed52fe43f631f1b7ef4`.
+Для версії 1.0.1 сума така: `1e039769cd57b77ca7db100086719c7caecdc439b3a7615c745db34aa4a111f6`.
 
 ## Можливості
 
