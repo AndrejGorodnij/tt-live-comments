@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-52PJS4L4');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як працює TikFinity: звідки беруться коментарі TikTok LIVE</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../assets/icon-256.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="description" content="Як TikFinity отримує коментарі, подарунки й підписки з TikTok LIVE, чому потрібен публічний ефір, що таке локальний WebSocket TikFinity і як ним користується TT Live Comments.">
+  <link rel="canonical" href="https://ttlivecomments.app/blog/how-tikfinity-works/">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TT Live Comments">
+  <meta property="og:title" content="Як працює TikFinity: звідки беруться коментарі TikTok LIVE">
+  <meta property="og:description" content="Як TikFinity отримує коментарі, подарунки й підписки з TikTok LIVE, чому потрібен публічний ефір, що таке локальний WebSocket TikFinity і як ним користується TT Live Comments.">
+  <meta property="og:url" content="https://ttlivecomments.app/blog/how-tikfinity-works/">
+  <meta property="og:image" content="https://ttlivecomments.app/assets/main-1760.webp?v=5632215bae">
+  <link rel="stylesheet" href="../../style.css?v=17f6ec942f">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Як працює TikFinity: звідки беруться коментарі TikTok LIVE і навіщо це знати", "description": "Як TikFinity отримує коментарі, подарунки й підписки з TikTok LIVE, чому потрібен публічний ефір, що таке локальний WebSocket TikFinity і як ним користується TT Live Comments.", "inLanguage": "uk", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://ttlivecomments.app/blog/how-tikfinity-works/", "image": "https://ttlivecomments.app/assets/source-1760.webp?v=07af67943d", "author": {"@type": "Organization", "name": "TT Live Comments", "url": "https://ttlivecomments.app/"}, "publisher": {"@type": "Organization", "name": "TT Live Comments", "url": "https://ttlivecomments.app/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Головна", "item": "https://ttlivecomments.app/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://ttlivecomments.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Як працює TikFinity", "item": "https://ttlivecomments.app/blog/how-tikfinity-works/"}]}</script>
+</head>
+<body class="sub">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52PJS4L4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TT Live Comments</a>
+      <nav aria-label="Розділи сайту">
+        <a href="../../#features">Можливості</a>
+        <a href="../../#tour">Програма</a>
+        <a href="../../help/">Довідка</a>
+        <a href="../../blog/">Блог</a>
+        <a href="../../#faq">Питання</a>
+      </nav>
+      <a class="btn small download" href="../../#download">Завантажити</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="../../">Головна</a><span>/</span><a href="../../blog/">Блог</a><span>/</span><span aria-current="page">Як працює TikFinity</span></nav>
+
+    <header class="article-head">
+      <span class="kicker">Блог</span>
+      <h1>Як працює TikFinity: звідки беруться коментарі TikTok LIVE і навіщо це знати</h1>
+      <p class="lead">Щоб коментар з'явився в оверлеї чи прозвучав голосом, його треба спершу отримати з TikTok. Пояснюємо простими словами, як це робить TikFinity, що з цього випливає для стрімера і як цими подіями користуються інші програми, зокрема TT Live Comments.</p>
+      <p class="fine"><time datetime="2026-12-15">15 грудня 2026</time> · читати 6 хв</p>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="Зміст статті">
+        <b>Зміст</b>
+        <ol><li><a href="#у-tiktok-немає-відкритого-доступу-до-чату-ефіру">У TikTok немає відкритого доступу до чату ефіру</a></li><li><a href="#як-tikfinity-отримує-події-ефіру">Як TikFinity отримує події ефіру</a></li><li><a href="#що-з-цього-випливає-для-стрімера">Що з цього випливає для стрімера</a></li><li><a href="#локальне-з-єднання-для-інших-програм">Локальне з&#x27;єднання для інших програм</a></li><li><a href="#як-цим-користується-tt-live-comments">Як цим користується TT Live Comments</a></li><li><a href="#що-обрати-озвучка-в-tikfinity-через-tikfinity-чи">Що обрати: озвучка в TikFinity, через TikFinity чи напряму</a></li></ol>
+      </aside>
+      <article class="prose">
+<h2 id="у-tiktok-немає-відкритого-доступу-до-чату-ефіру">У TikTok немає відкритого доступу до чату ефіру</h2>
+<p>TikTok не має відкритого API, через який будь-яка стороння програма могла б читати коментарі й подарунки з трансляції. Тому більшість популярних інструментів для TikTok LIVE отримують події ефіру неофіційним способом.</p>
+<p>Застосунок TikTok у глядача теж має якось отримувати чат: для цього він під'єднується до внутрішнього сервісу TikTok, який у реальному часі надсилає коментарі, подарунки, лайки й підписки. Сторонні інструменти під'єднуються до цього ж потоку подій так само, як глядач, і перетворюють їх на алерти, оверлеї чи озвучку.</p>
+
+<h2 id="як-tikfinity-отримує-події-ефіру">Як TikFinity отримує події ефіру</h2>
+<p>Коли ти підключаєш TikFinity до ефіру, сервіс знаходить твою поточну трансляцію й починає отримувати її події. Що саме приходить:</p>
+<ul>
+  <li>коментарі в чаті;</li>
+  <li>подарунки, зокрема назва подарунка, кількість і серії;</li>
+  <li>підписки, лайки, поширення та входи глядачів в ефір.</li>
+</ul>
+<p>TikFinity не розкриває своєї внутрішньої будови. Але Zerody, автор TikFinity, також створив відкриту бібліотеку <a href="https://github.com/zerodytrash/TikTok-Live-Connector" rel="noopener nofollow">TikTok-Live-Connector</a>, яка робить саме це. Її документація прямо називає її неофіційною і заснованою на зворотній розробці. Підключення до ефіру там допомагає підписувати сторонній сервіс Euler Stream, а логін і пароль від TikTok не потрібні.</p>
+
+<h2 id="що-з-цього-випливає-для-стрімера">Що з цього випливає для стрімера</h2>
+<ul>
+  <li><b>Ефір має вже йти.</b> Підключитися можна лише до трансляції, яка почалася. Тому порядок такий: спершу запускаєш ефір у TikTok, потім підключаєш TikFinity.</li>
+  <li><b>Ефір має бути публічним.</b> Події приватних трансляцій прочитати не вийде.</li>
+  <li><b>Іноді щось ламається після оновлень TikTok.</b> Оскільки спосіб неофіційний, після змін з боку TikTok підключення може тимчасово не працювати, доки розробники не оновлять інструмент. Це стосується всіх подібних сервісів, а не лише TikFinity.</li>
+  <li><b>Невелика затримка — це нормально.</b> Події проходять через кілька сервісів, тож вони можуть з'являтися з затримкою в секунду-дві.</li>
+</ul>
+
+<h2 id="локальне-з-єднання-для-інших-програм">Локальне з'єднання для інших програм</h2>
+<p>Десктопна програма TikFinity вміє ділитися подіями ефіру з іншими програмами на тому ж комп'ютері. Для цього вона відкриває локальне WebSocket-з'єднання, через яке, за словами розробників, приходять усі події твоєї трансляції. Головна умова: десктопна TikFinity має працювати на тому ж ПК, що й програма, яка її слухає.</p>
+<p>Таке з'єднання не виходить в інтернет. Програми обмінюються подіями всередині твого комп'ютера, а з TikTok спілкується лише TikFinity. TT Live Comments під'єднується до нього за адресою <code>ws://localhost:21213</code>.</p>
+
+<h2 id="як-цим-користується-tt-live-comments">Як цим користується TT Live Comments</h2>
+<p>TT Live Comments — безкоштовна програма для Windows, що озвучує ефір природною українською. Вона вміє брати події двома способами:</p>
+<ul>
+  <li><b>Через TikFinity</b> — варіант за замовчуванням. Програма слухає локальне з'єднання TikFinity і бере звідти коментарі, подарунки й підписки. Підключенням до TikTok займається TikFinity, тому цей спосіб найстабільніший. <a href="../../help/tikfinity/">Як налаштувати</a>.</li>
+  <li><b>Напряму з TikTok</b> — достатньо вписати свій нік, TikFinity не потрібна. Цей режим працює через відкриту бібліотеку TikTokLive і той самий сервіс підпису Euler Stream, тож він теж неофіційний. <a href="../../help/direct/">Докладніше про прямий режим</a>.</li>
+</ul>
+<p>Після отримання подій усе відбувається на твоєму ПК: програма фільтрує спам, нормалізує текст — числа, ніки, латиницю, назви подарунків — і синтезує голос одним із 27 українських голосів HolosTTS. Тексти чату в хмару не надсилаються, а лімітів на кількість коментарів немає.</p>
+
+<h2 id="що-обрати-озвучка-в-tikfinity-через-tikfinity-чи">Що обрати: озвучка в TikFinity, через TikFinity чи напряму</h2>
+<table class="compare">
+  <thead><tr><th></th><th>Озвучка в самій TikFinity</th><th class="ours">TT Live Comments через TikFinity</th><th>TT Live Comments напряму</th></tr></thead>
+  <tbody>
+    <tr><td>Що встановити</td><td>нічого або десктопну TikFinity</td><td class="ours">TikFinity і TT Live Comments</td><td>лише TT Live Comments</td></tr>
+    <tr><td>Українські голоси</td><td>вибір мови «Українська», загальні голоси</td><td class="ours">27 голосів, створених для української</td><td>27 голосів, створених для української</td></tr>
+    <tr><td>Ліміти</td><td>ШІ-голоси за кредити</td><td class="ours">немає</td><td>немає</td></tr>
+    <tr><td>Оверлеї й алерти</td><td>так</td><td class="ours">так, лишаються в TikFinity</td><td>ні</td></tr>
+    <tr><td>Стабільність підключення</td><td>підключенням займається TikFinity</td><td class="ours">підключенням займається TikFinity</td><td>неофіційний режим, може зупинятися</td></tr>
+  </tbody>
+</table>
+<p>Якщо тобі потрібні ще ціни й порівняння з іншими сервісами озвучки, читай статтю <a href="../../blog/tiktok-live-tts-comparison/">TikFinity, BetterTok, VoxBot чи TT Live Comments</a>.</p>
+<p class="fine">TikFinity, TikTok-Live-Connector, TikTokLive та Euler Stream — назви їхніх власників. TT Live Comments не пов'язаний з ними. Опис відповідає офіційним сторінкам TikFinity та документації TikTok-Live-Connector станом на 15 грудня 2026 року.</p>
+<aside class="post-banner" aria-label="Завантажити TT Live Comments">
+  <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="post-banner-text">
+    <b>TT Live Comments — озвучка чату TikTok LIVE українською</b>
+    <p>27 українських нейронних голосів, без підписок і денних лімітів. Працює разом із TikFinity або напряму з TikTok.</p>
+  </div>
+  <div class="post-banner-actions">
+    <a class="btn download" href="../../#download">Завантажити безкоштовно</a>
+    <a class="post-banner-link" href="../../help/start/">Покрокова інструкція</a>
+    <span class="fine">Windows 10/11, 64-біт</span>
+  </div>
+</aside>
+      </article>
+    </div>
+
+    <section class="more">
+      <h2>Корисне з довідки</h2>
+      <div class="help-grid"><a class="help-card" href="../../help/tikfinity/"><b aria-hidden="true">🔌</b><h3>Підключення TikFinity</h3><p>Як брати коментарі, подарунки й підписки з TikFinity.</p></a><a class="help-card" href="../../help/direct/"><b aria-hidden="true">⚡</b><h3>Прямий режим без TikFinity</h3><p>Озвучка коментарів напряму з TikTok: достатньо вписати свій нік.</p></a><a class="help-card" href="../../help/troubleshooting/"><b aria-hidden="true">🧰</b><h3>Проблеми та рішення</h3><p>Немає звуку, не приходять коментарі, рушій не відповідає.</p></a></div>
+    </section>
+    <section class="more">
+      <h2>Інші статті блогу</h2>
+      <div class="help-grid posts"><a class="help-card post-card" href="../../blog/tiktok-live-tts-comparison/"><b aria-hidden="true">⚖️</b><span class="fine">10 грудня 2026 · 6 хв</span><h3>TikFinity, BetterTok, VoxBot чи TT Live Comments: що обрати для озвучки чату українською</h3><p>TikFinity, BetterTok, VoxBot і TT Live Comments: що обрати україномовному стрімеру.</p></a><a class="help-card post-card" href="../../blog/what-is-tikfinity/"><b aria-hidden="true">🧰</b><span class="fine">15 грудня 2026 · 6 хв</span><h3>Що таке TikFinity і як зробити озвучку чату TikTok LIVE безкоштовною</h3><p>Що вміє TikFinity, що в ній безкоштовно і як мати озвучку чату українською без лімітів.</p></a><a class="help-card post-card" href="../../blog/tikfinity-tts-setup/"><b aria-hidden="true">🎚️</b><span class="fine">15 грудня 2026 · 7 хв</span><h3>Як налаштувати озвучку коментарів у TikFinity</h3><p>Усі параметри TTS Chat по порядку, фільтри спаму і що робити, коли озвучка мовчить.</p></a></div>
+    </section>
+
+    <section class="final help-cta">
+      <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h2>Спробуй на своєму ефірі</h2>
+      <p>Безкоштовно для Windows 10/11, 64-біт</p>
+      <a class="btn download" href="../../#download">Завантажити TT Live Comments</a>
+      <p class="version"><a href="https://github.com/AndrejGorodnij/tt-live-comments/releases/tag/v1.0.1" rel="noopener">Версія 1.0.1</a> · 13 грудня 2026 · 573 МБ</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>TT Live Comments — незалежний проєкт. Він не є продуктом TikTok чи ByteDance, не пов'язаний з ними та не схвалений ними. TikTok і TikFinity — назви їхніх власників.</p>
+    <p><a href="../../">Головна</a> · <a href="../../help/">Довідка</a> · <a href="../../blog/">Блог</a> · <a href="../../licenses.txt">Тексти ліцензій</a></p>
+  </footer>
+
+  <script defer src="../../script.js?v=20675dc20e"></script>
+</body>
+</html>

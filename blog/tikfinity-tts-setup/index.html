@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-52PJS4L4');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як налаштувати озвучку коментарів у TikFinity: усі параметри й поради</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../../assets/icon-256.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="description" content="Покрокове налаштування TTS Chat у TikFinity: голос і мова, хто може запускати озвучку, фільтри спаму, шаблон повідомлення і що робити, якщо TikFinity не озвучує коментарі.">
+  <link rel="canonical" href="https://ttlivecomments.app/blog/tikfinity-tts-setup/">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TT Live Comments">
+  <meta property="og:title" content="Як налаштувати озвучку коментарів у TikFinity: усі параметри й поради">
+  <meta property="og:description" content="Покрокове налаштування TTS Chat у TikFinity: голос і мова, хто може запускати озвучку, фільтри спаму, шаблон повідомлення і що робити, якщо TikFinity не озвучує коментарі.">
+  <meta property="og:url" content="https://ttlivecomments.app/blog/tikfinity-tts-setup/">
+  <meta property="og:image" content="https://ttlivecomments.app/assets/main-1760.webp?v=5632215bae">
+  <link rel="stylesheet" href="../../style.css?v=17f6ec942f">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Як налаштувати озвучку коментарів у TikFinity", "description": "Покрокове налаштування TTS Chat у TikFinity: голос і мова, хто може запускати озвучку, фільтри спаму, шаблон повідомлення і що робити, якщо TikFinity не озвучує коментарі.", "inLanguage": "uk", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://ttlivecomments.app/blog/tikfinity-tts-setup/", "image": "https://ttlivecomments.app/assets/source-1760.webp?v=07af67943d", "author": {"@type": "Organization", "name": "TT Live Comments", "url": "https://ttlivecomments.app/"}, "publisher": {"@type": "Organization", "name": "TT Live Comments", "url": "https://ttlivecomments.app/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Головна", "item": "https://ttlivecomments.app/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://ttlivecomments.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Налаштування озвучки в TikFinity", "item": "https://ttlivecomments.app/blog/tikfinity-tts-setup/"}]}</script>
+</head>
+<body class="sub">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52PJS4L4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>TT Live Comments</a>
+      <nav aria-label="Розділи сайту">
+        <a href="../../#features">Можливості</a>
+        <a href="../../#tour">Програма</a>
+        <a href="../../help/">Довідка</a>
+        <a href="../../blog/">Блог</a>
+        <a href="../../#faq">Питання</a>
+      </nav>
+      <a class="btn small download" href="../../#download">Завантажити</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="../../">Головна</a><span>/</span><a href="../../blog/">Блог</a><span>/</span><span aria-current="page">Налаштування озвучки в TikFinity</span></nav>
+
+    <header class="article-head">
+      <span class="kicker">Блог</span>
+      <h1>Як налаштувати озвучку коментарів у TikFinity</h1>
+      <p class="lead">Озвучка чату в TikFinity налаштовується на одній сторінці, але параметрів там чимало. Проходимо їх по порядку, підказуємо значення для активного чату й розбираємо, чому коментарі можуть не звучати.</p>
+      <p class="fine"><time datetime="2026-12-15">15 грудня 2026</time> · читати 7 хв</p>
+    </header>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="Зміст статті">
+        <b>Зміст</b>
+        <ol><li><a href="#перед-початком">Перед початком</a></li><li><a href="#загальні-налаштування-голос-мова-швидкість">Загальні налаштування: голос, мова, швидкість</a></li><li><a href="#хто-може-запускати-озвучку">Хто може запускати озвучку</a></li><li><a href="#які-коментарі-читати">Які коментарі читати</a></li><li><a href="#озвучка-за-бали">Озвучка за бали</a></li><li><a href="#окремі-правила-для-глядачів">Окремі правила для глядачів</a></li><li><a href="#захист-від-спаму">Захист від спаму</a></li><li><a href="#шаблон-повідомлення">Шаблон повідомлення</a></li><li><a href="#перевірка-перед-ефіром">Перевірка перед ефіром</a></li><li><a href="#як-озвучка-потрапляє-в-трансляцію">Як озвучка потрапляє в трансляцію</a></li><li><a href="#чому-tikfinity-не-озвучує-коментарі">Чому TikFinity не озвучує коментарі</a></li><li><a href="#якщо-хочеться-природнішої-української">Якщо хочеться природнішої української</a></li></ol>
+      </aside>
+      <article class="prose">
+<h2 id="перед-початком">Перед початком</h2>
+<ul>
+  <li>Пройди розділ <b>Setup</b> у TikFinity: створи акаунт і вкажи свій TikTok. Без акаунта налаштування не збережуться.</li>
+  <li>Відкрий сторінку <b>Sounds → TTS Chat</b> у браузері або в десктопній програмі TikFinity.</li>
+  <li>Коментарі почнуть звучати, коли ти запустиш ефір у TikTok і підключиш до нього TikFinity.</li>
+</ul>
+<figure class="window shot comp-shot"><img src="../../assets/comp-tikfinity-900.webp?v=bc552aab4d" srcset="../../assets/comp-tikfinity-900.webp?v=bc552aab4d 900w, ../../assets/comp-tikfinity-1100.webp?v=170254d872 1100w" sizes="(max-width: 980px) calc(100vw - 40px), 760px" width="1100" height="670" loading="lazy" decoding="async" alt="Сторінка TTS Chat у TikFinity: загальні налаштування, дозволені користувачі, типи коментарів і оплата балами"><figcaption>Сторінка TTS Chat у TikFinity. Знімок <a href="https://tikfinity.zerody.one/tiktok/tts" rel="noopener nofollow">tikfinity.zerody.one</a>, 10.12.2026.</figcaption></figure>
+
+<h2 id="загальні-налаштування-голос-мова-швидкість">Загальні налаштування: голос, мова, швидкість</h2>
+<ul>
+  <li><b>Enabled</b> — головний вмикач озвучки чату.</li>
+  <li><b>Language</b> — мова, для якої показуються голоси. Для україномовного чату обери «Українська (Україна)».</li>
+  <li><b>Voice</b> — сам голос. Голоси поділено на групи: <b>Free Voices</b> безкоштовні, для <b>AI</b> потрібні кредити AI Voice Credits, голоси <b>Pro</b> входять у платну підписку, а <b>Singing</b> співають.</li>
+  <li><b>Random Voice</b> — кожен коментар читає випадковий голос. Весело, але ускладнює сприйняття, тож для звичайного чату краще залишити вимкненим.</li>
+  <li><b>Default Speed</b> і <b>Default Pitch</b> — швидкість і висота голосу, за замовчуванням 50. Якщо чат швидкий, трохи пришвидш голос, щоб черга не росла.</li>
+  <li><b>Volume</b> — гучність озвучки. Налаштуй так, щоб голос не перекривав тебе та музику.</li>
+</ul>
+
+<h2 id="хто-може-запускати-озвучку">Хто може запускати озвучку</h2>
+<p>У блоці <b>Allowed Users</b> обираєш, чиї коментарі звучатимуть. Можна відмітити кілька груп одночасно:</p>
+<ul>
+  <li><b>All Users</b> — усі глядачі;</li>
+  <li><b>Followers</b> — твої підписники;</li>
+  <li><b>Super Fans / Subscribers</b> — платні підписники;</li>
+  <li><b>Moderators</b> — модератори ефіру;</li>
+  <li><b>Team Members</b> — учасники фан-клубу, з мінімальним рівнем;</li>
+  <li><b>Top Gifters</b> — топ дарувальників, наприклад перші три;</li>
+  <li><b>Allowed Users from list</b> — лише глядачі з твого списку.</li>
+</ul>
+<p><b>Порада:</b> на ефірі з великою кількістю глядачів зніми галочку All Users і залиш підписників, модераторів і дарувальників. Озвучка стане бонусом для активних глядачів, а спаму буде менше.</p>
+
+<h2 id="які-коментарі-читати">Які коментарі читати</h2>
+<p>Блок <b>Comment Types</b> визначає, які повідомлення потрапляють в озвучку:</p>
+<ul>
+  <li><b>Any comment</b> — усі коментарі;</li>
+  <li><b>Comments starting with dot (.)</b> — лише ті, що починаються з крапки;</li>
+  <li><b>Comments starting with slash (/)</b> — лише з косої риски;</li>
+  <li><b>Comments starting with Command</b> — лише з команди, яку ти задаєш, наприклад <code>!tts</code>.</li>
+</ul>
+<p>Режим із командою зручний, коли чат великий: глядачі самі вирішують, що озвучити, а звичайна розмова не забиває чергу. Тільки не забудь пояснити команду глядачам, наприклад закріпленим коментарем.</p>
+
+<h2 id="озвучка-за-бали">Озвучка за бали</h2>
+<p>У блоці <b>Charge Points</b> можна зробити озвучку платною у внутрішніх балах TikFinity: обери «Yes, withdraw the following amount» і вкажи ціну за повідомлення. Якщо в глядача недостатньо балів, його коментар не прозвучить. Це стимулює глядачів бути активними й водночас стримує спам.</p>
+
+<h2 id="окремі-правила-для-глядачів">Окремі правила для глядачів</h2>
+<p>У розділі <b>Special Users</b> можна додати конкретного глядача за ніком і:</p>
+<ul>
+  <li>заблокувати йому озвучку, вимкнувши <b>Allowed</b>;</li>
+  <li>або навпаки дозволити й призначити йому власний голос, швидкість і висоту.</li>
+</ul>
+<p>Окремий голос для модератора чи постійного глядача допомагає одразу впізнати, хто говорить.</p>
+
+<h2 id="захист-від-спаму">Захист від спаму</h2>
+<p>Блок <b>Spam Protection</b> вирішує, чи можна буде слухати озвучку на жвавому ефірі:</p>
+<ul>
+  <li><b>User Cooldown</b> — скільки секунд глядач має чекати до наступного озвученого коментаря. Для активного чату почни з 15–30 секунд.</li>
+  <li><b>Max Queue Length</b> — скільки коментарів може чекати в черзі. Невелика черга, на кшталт 5–10, не дає озвучці відставати від чату на хвилини.</li>
+  <li><b>Max Comment Length</b> — максимальна довжина коментаря. 100–150 символів відсікають «простирадла» тексту.</li>
+  <li><b>Filter Letter Spam</b> — відкидає повідомлення на кшталт «ааааааа».</li>
+  <li><b>Filter @mentions</b> — прибирає згадки інших користувачів.</li>
+  <li><b>Filter !commands</b> — не читає команди для ботів.</li>
+</ul>
+<p class="fine">Значення в цьому розділі — наші рекомендації для старту, а не налаштування TikFinity за замовчуванням. Підлаштуй їх під свій чат.</p>
+
+<h2 id="шаблон-повідомлення">Шаблон повідомлення</h2>
+<p>У розділі <b>Advanced</b> є <b>Message Template</b> — шаблон того, що саме промовляє голос. Доступні змінні <code>{nickname}</code>, <code>{username}</code> і <code>{comment}</code>. Для української підійде, наприклад, <code>{nickname} пише: {comment}</code>. Якщо ніки в чаті довгі або з символами, залиш лише <code>{comment}</code>.</p>
+
+<h2 id="перевірка-перед-ефіром">Перевірка перед ефіром</h2>
+<ul>
+  <li><b>Voice Tester</b> — введи фразу й натисни <b>Play</b>, щоб почути голос до ефіру. Перевір наголоси, числа та англійські слова.</li>
+  <li><b>TTS Logs</b> — журнал озвучених повідомлень. Якщо щось не прозвучало, тут видно, чи доходило воно до озвучки взагалі.</li>
+</ul>
+
+<h2 id="як-озвучка-потрапляє-в-трансляцію">Як озвучка потрапляє в трансляцію</h2>
+<p>Озвучка чату звучить прямо у вкладці браузера або в десктопній програмі TikFinity, окремий оверлей для неї не потрібен. Але глядачі почують її, лише якщо цей звук захоплює програма трансляції. В OBS чи TikTok LIVE Studio для цього потрібне джерело, яке бере звук комп'ютера або окремо звук браузера чи програми. Як це налаштувати, описано в довідці <a href="../../help/obs/">Як вивести озвучку в TikTok LIVE Studio та OBS</a>.</p>
+
+<h2 id="чому-tikfinity-не-озвучує-коментарі">Чому TikFinity не озвучує коментарі</h2>
+<p>Пройдися списком — найчастіше причина в одному з цих пунктів:</p>
+<ol>
+  <li><b>Не стоїть галочка Enabled</b> у TTS Chat.</li>
+  <li><b>TikFinity не підключена до ефіру.</b> Спершу почни трансляцію в TikTok, потім підключай TikFinity.</li>
+  <li><b>Ефір приватний.</b> Такі трансляції TikFinity прочитати не може.</li>
+  <li><b>Обмежено тип коментарів.</b> Якщо обрано режим із крапкою, косою рискою чи командою, звичайні коментарі не звучать.</li>
+  <li><b>Надто суворі Allowed Users.</b> Наприклад, увімкнено лише Top Gifters, а дарувальників ще немає.</li>
+  <li><b>Озвучка за бали.</b> Глядачам не вистачає балів.</li>
+  <li><b>Закінчився ліміт або кредити.</b> Для ШІ-голосів потрібні кредити, а в мобільному застосунку діє денний ліміт.</li>
+  <li><b>Вкладку закрито або в ній вимкнено звук.</b> Браузер також може не відтворювати звук сторінки, доки ти хоча б раз не клацнеш по ній.</li>
+  <li><b>Звук є, але глядачі його не чують.</b> Значить, програма трансляції не захоплює звук браузера — див. попередній розділ.</li>
+</ol>
+
+<h2 id="якщо-хочеться-природнішої-української">Якщо хочеться природнішої української</h2>
+<p>Якщо голоси TikFinity звучать для українського чату не так, як хотілося б, озвучку можна передати <b>TT Live Comments</b>. Це безкоштовна програма для Windows з 27 українськими нейронними голосами, автоматичними наголосами й без денних лімітів. Вона бере коментарі з десктопної TikFinity, тож оверлеї, алерти й дії продовжують працювати як раніше. Не забудь лише вимкнути TTS Chat у TikFinity, щоб коментарі не звучали двічі. Як підключити — у довідці <a href="../../help/tikfinity/">TikFinity: як озвучувати коментарі українською</a>.</p>
+<p class="fine">TikFinity — назва та торгова марка її власників. TT Live Comments не пов'язаний з TikFinity. Опис налаштувань відповідає сторінці TTS Chat станом на 15 грудня 2026 року; інтерфейс сервісу може змінюватися.</p>
+<aside class="post-banner" aria-label="Завантажити TT Live Comments">
+  <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="post-banner-text">
+    <b>TT Live Comments — озвучка чату TikTok LIVE українською</b>
+    <p>27 українських нейронних голосів, без підписок і денних лімітів. Працює разом із TikFinity або напряму з TikTok.</p>
+  </div>
+  <div class="post-banner-actions">
+    <a class="btn download" href="../../#download">Завантажити безкоштовно</a>
+    <a class="post-banner-link" href="../../help/start/">Покрокова інструкція</a>
+    <span class="fine">Windows 10/11, 64-біт</span>
+  </div>
+</aside>
+      </article>
+    </div>
+
+    <section class="more">
+      <h2>Корисне з довідки</h2>
+      <div class="help-grid"><a class="help-card" href="../../help/tikfinity/"><b aria-hidden="true">🔌</b><h3>Підключення TikFinity</h3><p>Як брати коментарі, подарунки й підписки з TikFinity.</p></a><a class="help-card" href="../../help/obs/"><b aria-hidden="true">🎚️</b><h3>Звук у LIVE Studio та OBS</h3><p>Як зробити, щоб глядачі чули озвучку коментарів.</p></a><a class="help-card" href="../../help/filters/"><b aria-hidden="true">🧹</b><h3>Фільтри та антиспам</h3><p>Як не дати тролям і спаму захопити ефір.</p></a></div>
+    </section>
+    <section class="more">
+      <h2>Інші статті блогу</h2>
+      <div class="help-grid posts"><a class="help-card post-card" href="../../blog/tiktok-live-tts-comparison/"><b aria-hidden="true">⚖️</b><span class="fine">10 грудня 2026 · 6 хв</span><h3>TikFinity, BetterTok, VoxBot чи TT Live Comments: що обрати для озвучки чату українською</h3><p>TikFinity, BetterTok, VoxBot і TT Live Comments: що обрати україномовному стрімеру.</p></a><a class="help-card post-card" href="../../blog/what-is-tikfinity/"><b aria-hidden="true">🧰</b><span class="fine">15 грудня 2026 · 6 хв</span><h3>Що таке TikFinity і як зробити озвучку чату TikTok LIVE безкоштовною</h3><p>Що вміє TikFinity, що в ній безкоштовно і як мати озвучку чату українською без лімітів.</p></a><a class="help-card post-card" href="../../blog/how-tikfinity-works/"><b aria-hidden="true">🔍</b><span class="fine">15 грудня 2026 · 6 хв</span><h3>Як працює TikFinity: звідки беруться коментарі TikTok LIVE і навіщо це знати</h3><p>Звідки TikFinity бере коментарі, чому потрібен публічний ефір і як інші програми отримують події.</p></a></div>
+    </section>
+
+    <section class="final help-cta">
+      <span class="logo big" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <h2>Спробуй на своєму ефірі</h2>
+      <p>Безкоштовно для Windows 10/11, 64-біт</p>
+      <a class="btn download" href="../../#download">Завантажити TT Live Comments</a>
+      <p class="version"><a href="https://github.com/AndrejGorodnij/tt-live-comments/releases/tag/v1.0.1" rel="noopener">Версія 1.0.1</a> · 13 грудня 2026 · 573 МБ</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>TT Live Comments — незалежний проєкт. Він не є продуктом TikTok чи ByteDance, не пов'язаний з ними та не схвалений ними. TikTok і TikFinity — назви їхніх власників.</p>
+    <p><a href="../../">Головна</a> · <a href="../../help/">Довідка</a> · <a href="../../blog/">Блог</a> · <a href="../../licenses.txt">Тексти ліцензій</a></p>
+  </footer>
+
+  <script defer src="../../script.js?v=20675dc20e"></script>
+</body>
+</html>
